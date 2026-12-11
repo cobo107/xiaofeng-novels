@@ -1,0 +1,20 @@
+{
+  "siteTitle": "萧风书房",
+  "author": "萧风",
+  "books": [
+    {
+      "id": "chaoluo-jiuyan",
+      "title": "潮落旧檐",
+      "author": "萧风 著",
+      "cover": "books/chaoluo-jiuyan/cover.jpg",
+      "badges": ["配乐有声书全集", "水墨全本PDF"],
+      "stats": "三部十六章及尾声 · 21 轨有声书（4小时14分）",
+      "summary": "长篇家族纪事小说。收录完整 21 轨配乐有声书（含原创片头主题歌《旧檐听雨》、两首分部开篇歌、片尾歌《潮落留名》与各章定制纯音乐）及水墨全本 PDF，支持手机锁屏连播与断点续听。",
+      "hasAudiobook": true,
+      "hasPdf": true,
+      "hasReader": false,
+      "pdfUrl": "https://cobo107.github.io/chaoluo-jiuyan/book.pdf",
+      "updatedAt": "2026-12-12"
+    }
+  ]
+}

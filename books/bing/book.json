@@ -1,0 +1,40 @@
+{
+  "id": "bing",
+  "title": "病",
+  "author": "萧风 著",
+  "cover": "books/bing/cover.jpg",
+  "badges": ["配乐有声书全集", "网页分章直读"],
+  "statsLines": [
+    "中篇小说（五节 · 约 2.1 万字） · 7 轨多角色配乐有声书 · 正片总时长 <strong>1小时20分28秒</strong>",
+    "含原创片头主题曲《门外的人》、片尾曲《玻璃那边》与全书五节定制纯器乐配乐，支持在线连播、网页分章直读与 PDF 下载。"
+  ],
+  "audioBaseUrl": "https://cobo107.github.io/bing-audio/",
+  "pdfUrl": "book.pdf",
+  "pdfDownloadName": "病-定稿.pdf",
+  "readerChapters": [
+    { "title": "第一节 往日的神态", "file": "chapters/01.md" },
+    { "title": "第二节 铁栅门", "file": "chapters/02.md" },
+    { "title": "第三节 未接来电", "file": "chapters/03.md" },
+    { "title": "第四节 亲兄弟", "file": "chapters/04.md" },
+    { "title": "第五节 送进去", "file": "chapters/05.md" }
+  ],
+  "parts": [
+    {
+      "header": "正文 · 五节全本配乐有声书（含片头主题曲与片尾曲）",
+      "episodes": [
+        { "num": "01", "title": "第一节 往日的神态（含片头主题曲《门外的人》）", "src": "01.mp3", "dur": "08:07" },
+        { "num": "02", "title": "第二节 铁栅门", "src": "02.mp3", "dur": "36:44" },
+        { "num": "03", "title": "第三节 未接来电", "src": "03.mp3", "dur": "10:49" },
+        { "num": "04", "title": "第四节 亲兄弟", "src": "04.mp3", "dur": "05:05" },
+        { "num": "05", "title": "第五节 送进去（含片尾曲《玻璃那边》）", "src": "05.mp3", "dur": "19:43" }
+      ]
+    },
+    {
+      "header": "原声单曲收藏",
+      "episodes": [
+        { "num": "00", "title": "片头主题曲《门外的人》（独立完整版）", "src": "00.mp3", "dur": "02:35" },
+        { "num": "06", "title": "片尾曲《玻璃那边》（独立完整版）", "src": "06.mp3", "dur": "02:11" }
+      ]
+    }
+  ]
+}

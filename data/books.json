@@ -3,6 +3,20 @@
   "author": "萧风",
   "books": [
     {
+      "id": "bing",
+      "title": "病",
+      "author": "萧风 著",
+      "cover": "books/bing/cover.jpg",
+      "badges": ["配乐有声书全集", "网页分章直读"],
+      "stats": "五节中篇 · 约 2.1 万字 · 多角色配乐有声书（1小时20分）",
+      "summary": "他得的是脑瘤，送进去的却是精神专科医院。写一家人怎么把一个病人送进医院，又怎么各自跟这件事过日子。收录多角色演播配乐有声书（含原创主题曲《门外的人》、片尾曲《玻璃那边》与五节定制纯音乐）、网页分章直读及定稿 PDF。",
+      "hasAudiobook": true,
+      "hasPdf": true,
+      "hasReader": true,
+      "pdfUrl": "https://cobo107.github.io/bing-audio/book.pdf",
+      "updatedAt": "2026-12-12"
+    },
+    {
       "id": "chaoluo-jiuyan",
       "title": "潮落旧檐",
       "author": "萧风 著",

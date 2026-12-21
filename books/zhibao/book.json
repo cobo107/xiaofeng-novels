@@ -1,0 +1,144 @@
+{
+  "id": "zhibao",
+  "title": "纸包",
+  "author": "萧风 著",
+  "cover": "books/zhibao/cover.jpg",
+  "badges": [
+    "配乐有声书全集",
+    "网页分章直读"
+  ],
+  "statsLines": [
+    "中篇历史写实小说（全十章 · 4.14 万字） · 12 轨多角色配乐有声书 · 正片总时长 <strong>3小时22分37秒</strong>",
+    "含原创片头主题曲《两张纸》、片尾曲《折好的纸包》与全书十章定制纯器乐配乐，支持在线连播、网页分章直读、M4B 有声书及定稿 PDF 下载。"
+  ],
+  "audioBaseUrl": "https://cobo107.github.io/zhibao-audio/",
+  "pdfUrl": "book.pdf",
+  "pdfDownloadName": "纸包-终稿.pdf",
+  "m4bUrl": "https://github.com/cobo107/zhibao-audio/releases/download/v1.0/zhibao.m4b",
+  "readerChapters": [
+    {
+      "title": "第一章　两张纸与楼梯口",
+      "file": "chapters/01.md"
+    },
+    {
+      "title": "第二章　电控与辞呈",
+      "file": "chapters/02.md"
+    },
+    {
+      "title": "第三章　木凳与失业",
+      "file": "chapters/03.md"
+    },
+    {
+      "title": "第四章　念湘",
+      "file": "chapters/04.md"
+    },
+    {
+      "title": "第五章　丙",
+      "file": "chapters/05.md"
+    },
+    {
+      "title": "第六章　青井真光",
+      "file": "chapters/06.md"
+    },
+    {
+      "title": "第七章　八日与“前”字",
+      "file": "chapters/07.md"
+    },
+    {
+      "title": "第八章　十几条船与一亩地",
+      "file": "chapters/08.md"
+    },
+    {
+      "title": "第九章　非其亲生",
+      "file": "chapters/09.md"
+    },
+    {
+      "title": "第十章　纸包",
+      "file": "chapters/10.md"
+    }
+  ],
+  "parts": [
+    {
+      "header": "正文 · 全十章多角色配乐有声书（含片头主题曲与片尾曲）",
+      "episodes": [
+        {
+          "num": "01",
+          "title": "第一章　两张纸与楼梯口（含片头主题曲《两张纸》）",
+          "src": "01.mp3",
+          "dur": "24:26"
+        },
+        {
+          "num": "02",
+          "title": "第二章　电控与辞呈",
+          "src": "02.mp3",
+          "dur": "19:09"
+        },
+        {
+          "num": "03",
+          "title": "第三章　木凳与失业",
+          "src": "03.mp3",
+          "dur": "22:32"
+        },
+        {
+          "num": "04",
+          "title": "第四章　念湘",
+          "src": "04.mp3",
+          "dur": "23:31"
+        },
+        {
+          "num": "05",
+          "title": "第五章　丙",
+          "src": "05.mp3",
+          "dur": "10:27"
+        },
+        {
+          "num": "06",
+          "title": "第六章　青井真光",
+          "src": "06.mp3",
+          "dur": "13:14"
+        },
+        {
+          "num": "07",
+          "title": "第七章　八日与“前”字",
+          "src": "07.mp3",
+          "dur": "27:37"
+        },
+        {
+          "num": "08",
+          "title": "第八章　十几条船与一亩地",
+          "src": "08.mp3",
+          "dur": "23:19"
+        },
+        {
+          "num": "09",
+          "title": "第九章　非其亲生",
+          "src": "09.mp3",
+          "dur": "22:35"
+        },
+        {
+          "num": "10",
+          "title": "第十章　纸包（含片尾曲《折好的纸包》）",
+          "src": "10.mp3",
+          "dur": "15:47"
+        }
+      ]
+    },
+    {
+      "header": "原声单曲收藏",
+      "episodes": [
+        {
+          "num": "00",
+          "title": "片头主题曲《两张纸》（独立完整版）",
+          "src": "00.mp3",
+          "dur": "03:25"
+        },
+        {
+          "num": "11",
+          "title": "片尾曲《折好的纸包》（独立完整版）",
+          "src": "11.mp3",
+          "dur": "03:14"
+        }
+      ]
+    }
+  ]
+}

@@ -1,25 +1,43 @@
 (function () {
-  const API_BASE = "https://xiaofeng-stats.cobo66807.workers.dev";
-  const TOKEN_KEY = "xiaofeng_admin_token";
+  const SUPABASE_URL = "https://uadsmazpdckonoeckala.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_HSeNc5MZitY5hIz3jXgXOQ_-0qZRhay";
+  const ADMIN_KEY = "xiaofeng_admin_secret";
+  const VISITOR_KEY = "xiaofeng_visitor_id";
   const page = document.body.getAttribute("data-page") || "";
   const params = new URLSearchParams(window.location.search);
   const currentBookId = params.get("id") || "";
 
   let cachedStats = null;
 
-  function getToken() {
+  function getAdminPass() {
     try {
-      return localStorage.getItem(TOKEN_KEY) || "";
+      return localStorage.getItem(ADMIN_KEY) || "";
     } catch (e) {
       return "";
     }
   }
 
-  function setToken(t) {
+  function setAdminPass(p) {
     try {
-      if (t) localStorage.setItem(TOKEN_KEY, t);
-      else localStorage.removeItem(TOKEN_KEY);
+      if (p) localStorage.setItem(ADMIN_KEY, p);
+      else localStorage.removeItem(ADMIN_KEY);
     } catch (e) {}
+  }
+
+  function getVisitorId() {
+    try {
+      let vid = localStorage.getItem(VISITOR_KEY);
+      if (!vid) {
+        vid =
+          (typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem(VISITOR_KEY, vid);
+      }
+      return vid;
+    } catch (e) {
+      return "anon-" + Math.random().toString(36).slice(2, 10);
+    }
   }
 
   function esc(str) {
@@ -30,16 +48,30 @@
       .replace(/"/g, "&quot;");
   }
 
+  async function rpc(fnName, payload) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+      body: JSON.stringify(payload || {}),
+      keepalive: fnName === "record_hit",
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  }
+
   /* ===================== SILENT HIT TRACKER ===================== */
   function sendHit(kind, bookId, target) {
-    const token = getToken();
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = "Bearer " + token;
-    fetch(API_BASE + "/api/hit", {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ kind, bookId: bookId || "", target: target || "" }),
-      keepalive: true,
+    // Automatically exclude owner's own visits & listens when logged in
+    if (getAdminPass()) return;
+    rpc("record_hit", {
+      p_kind: kind,
+      p_book_id: bookId || "",
+      p_target: target || "",
+      p_visitor_id: getVisitorId(),
     }).catch(() => {});
   }
 
@@ -120,19 +152,18 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "验证中……";
       try {
-        const res = await fetch(API_BASE + "/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password: inp.value }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.token) {
-          errEl.textContent = data.error || "密码错误，请重试";
+        const pwd = inp.value;
+        const r = await rpc("get_admin_stats", { p_password: pwd });
+        if (!r.ok || !r.data || !r.data.site) {
+          errEl.textContent = r.status === 400 || r.status === 401 || r.status === 403 ? "密码错误，请重试" : "服务响应异常，请稍后重试";
           return;
         }
-        setToken(data.token);
+        setAdminPass(pwd);
+        cachedStats = r.data;
         close();
-        await refreshStats();
+        updateFooterEntry();
+        renderHomeStats(cachedStats);
+        renderBookPageStats(cachedStats);
       } catch (err) {
         errEl.textContent = "网络异常，请稍后重试";
       } finally {
@@ -146,21 +177,17 @@
 
   /* ===================== ADMIN STATS RENDERER ===================== */
   async function fetchStats() {
-    const token = getToken();
-    if (!token) return null;
-    const res = await fetch(API_BASE + "/api/stats", {
-      headers: { Authorization: "Bearer " + token },
-      cache: "no-store",
-    });
-    if (res.status === 401) {
-      setToken("");
+    const pwd = getAdminPass();
+    if (!pwd) return null;
+    const r = await rpc("get_admin_stats", { p_password: pwd });
+    if (!r.ok || !r.data || !r.data.site) {
+      setAdminPass("");
       cachedStats = null;
       removeStatsUI();
       updateFooterEntry();
       return null;
     }
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return res.json();
+    return r.data;
   }
 
   function removeStatsUI() {
@@ -222,7 +249,7 @@
 
     panel.querySelector("#xfRefreshStats")?.addEventListener("click", () => refreshStats());
     panel.querySelector("#xfLogoutBtn")?.addEventListener("click", () => {
-      setToken("");
+      setAdminPass("");
       cachedStats = null;
       removeStatsUI();
       updateFooterEntry();
@@ -291,7 +318,7 @@
       <button type="button" class="ctrl" id="xfBookLogout">退出站长</button>
     `;
     bar.querySelector("#xfBookLogout")?.addEventListener("click", () => {
-      setToken("");
+      setAdminPass("");
       cachedStats = null;
       removeStatsUI();
       updateFooterEntry();
@@ -322,7 +349,7 @@
       btn.type = "button";
       btn.className = "xf-admin-link";
       btn.addEventListener("click", () => {
-        if (getToken()) {
+        if (getAdminPass()) {
           refreshStats();
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
@@ -332,7 +359,7 @@
       sub.appendChild(sep);
       sub.appendChild(btn);
     }
-    btn.textContent = getToken() ? "站长已登录" : "站长";
+    btn.textContent = getAdminPass() ? "站长已登录" : "站长";
   }
 
   /* ===================== OBSERVE DYNAMIC RENDERS ===================== */
@@ -354,7 +381,7 @@
   updateFooterEntry();
   bindAudioTracker();
 
-  if (getToken()) {
+  if (getAdminPass()) {
     refreshStats();
   } else if (params.has("admin")) {
     openLoginModal();
